@@ -1,0 +1,6 @@
+* text=auto eol=lf
+reference/*.dctl -text
+LICENSE -text
+*.png -text
+*.jpg -text
+*.exr -text

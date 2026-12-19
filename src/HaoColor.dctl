@@ -1,0 +1,92 @@
+// HaoColor | Reconstructed 2026-12-19 from NamiColor 3.0 (v3.0 release).
+// Original concept by HikariDragon, current code by Wavechaser.
+// https://github.com/Wavechaser/NamiColor/releases/tag/v3.0
+// Changes: By Channel controls, RGB markers, Master BlackPoint and Cineon 0-1 to 95-1023.
+// Input gamut conversion removed. Always use the former Bypass path.
+// SPDX-License-Identifier: GPL-3.0-only
+
+DEFINE_UI_PARAMS(inputGain, Input Gain 🟨, DCTLUI_SLIDER_FLOAT, 1.0, 0.0, 2.0, 0.020)
+DEFINE_UI_PARAMS(allGain, RGB Gain ⬜, DCTLUI_SLIDER_FLOAT, 0.0, -0.5, 0.5, 0.001)
+DEFINE_UI_PARAMS(allShift, RGB Shift ⬜, DCTLUI_SLIDER_FLOAT, 0.0, -1.0, 1.0, 0.001)
+DEFINE_UI_PARAMS(allBlack, RGB BlackPoint ⬜, DCTLUI_SLIDER_FLOAT, 0.0, -0.5, 0.5, 0.001)
+
+DEFINE_UI_PARAMS(R_gain, R Gain 🟥, DCTLUI_SLIDER_FLOAT, 0.0, -1.0, 1.0, 0.001)
+DEFINE_UI_PARAMS(R_shift, R Shift 🟥, DCTLUI_SLIDER_FLOAT, 0.0, -1.0, 1.0, 0.001)
+DEFINE_UI_PARAMS(R_black, R BlackPoint 🟥, DCTLUI_SLIDER_FLOAT, 0.0, -0.5, 0.5, 0.001)
+
+DEFINE_UI_PARAMS(G_gain, G Gain 🟩, DCTLUI_SLIDER_FLOAT, 0.0, -1.0, 1.0, 0.001)
+DEFINE_UI_PARAMS(G_shift, G Shift 🟩, DCTLUI_SLIDER_FLOAT, 0.0, -1.0, 1.0, 0.001)
+DEFINE_UI_PARAMS(G_black, G BlackPoint 🟩, DCTLUI_SLIDER_FLOAT, 0.0, -0.5, 0.5, 0.001)
+
+DEFINE_UI_PARAMS(B_gain, B Gain 🟦, DCTLUI_SLIDER_FLOAT, 0.0, -1.0, 1.0, 0.001)
+DEFINE_UI_PARAMS(B_shift, B Shift 🟦, DCTLUI_SLIDER_FLOAT, 0.0, -1.0, 1.0, 0.001)
+DEFINE_UI_PARAMS(B_black, B BlackPoint 🟦, DCTLUI_SLIDER_FLOAT, 0.0, -0.5, 0.5, 0.001)
+
+DEFINE_UI_PARAMS(postLift, Fit to Cineon Base, DCTLUI_CHECK_BOX, 0)
+DEFINE_UI_PARAMS(inputType, Input Type, DCTLUI_COMBO_BOX, 0, {neg, rev, pfe}, {Negatives, Reversals, Log-to-Log})
+DEFINE_UI_TOOLTIP(Input Type, "输入色彩空间被保留 · 未应用色域转换 Input color space is preserved. No gamut conversion is applied")
+
+__DEVICE__ float3 transform(int p_Width, int p_Height, int p_X, int p_Y, float p_R, float p_G, float p_B)
+{
+    // Determines if inversion is needed and scales gain based on process mode.
+    float inputScale = inputType == neg ? 16.0f : 1.0f;
+	float invScale   = inputType == neg ? -1.0f : 1.0f;
+
+    // Imports input into log space. Bypasses log10f() if pfe is chosen.
+    // Then fits input into (0, 1) range. No +1.0f offset is needed for pfe.
+    float r_init;
+    float g_init;
+    float b_init;
+
+    if (inputType == neg || inputType == rev)
+    {
+        r_init = invScale * (_log10f (inputScale * p_R));
+        g_init = invScale * (_log10f (inputScale * p_G));
+        b_init = invScale * (_log10f (inputScale * p_B));
+
+        r_init = (r_init * inputGain) + 1.0f;
+        g_init = (g_init * inputGain) + 1.0f;
+        b_init = (b_init * inputGain) + 1.0f;
+    }
+    
+    if (inputType == pfe)
+    {
+        r_init = p_R;
+        g_init = p_G;
+        b_init = p_B;
+
+        r_init = (r_init * inputGain);
+        g_init = (g_init * inputGain);
+        b_init = (b_init * inputGain);
+    }
+
+    // Applies independent channel shift and master shift.
+    float r_1 = r_init + R_shift + allShift;
+    float g_1 = g_init + G_shift + allShift;
+    float b_1 = b_init + B_shift + allShift;
+
+    float effectiveR = R_black;
+    float effectiveG = G_black;
+    float effectiveB = B_black;
+    if (allBlack != 0.0f)
+    {
+        effectiveR = R_black + allBlack;
+        effectiveG = G_black + allBlack;
+        effectiveB = B_black + allBlack;
+    }
+
+    // Scales each channel and lifts blackpoints
+    float r_final = (r_1 + effectiveR) / ((1.0f - R_gain - allGain) + effectiveR);
+    float g_final = (g_1 + effectiveG) / ((1.0f - G_gain - allGain) + effectiveG);
+    float b_final = (b_1 + effectiveB) / ((1.0f - B_gain - allGain) + effectiveB);
+
+    // Applies Cineon base
+    if (postLift)
+    {
+        r_final = r_final * (928.0f / 1023.0f) + (95.0f / 1023.0f);
+        g_final = g_final * (928.0f / 1023.0f) + (95.0f / 1023.0f);
+        b_final = b_final * (928.0f / 1023.0f) + (95.0f / 1023.0f);
+    }
+    
+    return make_float3(r_final, g_final, b_final);
+}
