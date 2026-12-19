@@ -4,3 +4,7 @@ LICENSE -text
 *.png -text
 *.jpg -text
 *.exr -text
+
+# GitHub Linguist: display DaVinci DCTL as C.
+src/*.dctl linguist-language=C linguist-detectable=true
+reference/*.dctl linguist-language=C linguist-vendored=true
