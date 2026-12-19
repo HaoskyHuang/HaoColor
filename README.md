@@ -6,7 +6,7 @@
 
 HaoColor 基于 [Wavechaser/NamiColor v3.0](https://github.com/Wavechaser/NamiColor/releases/tag/v3.0) 修改而来，是一个独立维护的衍生版本。它面向胶片摄影及电影胶片数字化工作流，可将线性扫描的负片或反转片转换为便于后期调色的对数密度域信号，并通过全局和独立 RGB 通道控制，手动调整影像的密度范围与色彩平衡。
 
-原始构思来自 **HikariDragon**，NamiColor 代码由 **Wavechaser** 实现；HaoColor 的改动与维护由 **HaoskyHuang** 完成。感谢原作者公开源码，使进一步研究与改进成为可能。
+原始构思来自 **[HikariDragon](https://github.com/OwenYou)**，NamiColor 代码由 **Wavechaser** 实现；HaoColor 的改动与维护由 **HaoskyHuang** 完成。感谢原作者公开源码，使进一步研究与改进成为可能。
 
 ## HaoColor 能做什么
 
@@ -181,7 +181,7 @@ HaoColor v1.0 的修改基准是 NamiColor 的 **v3.0 正式发行文件**，而
 
 - **上游项目：** [Wavechaser/NamiColor](https://github.com/Wavechaser/NamiColor)
 - **准确基准：** [NamiColor v3.0 Release](https://github.com/Wavechaser/NamiColor/releases/tag/v3.0)，原文件 `NamiColor.3.0.dctl`
-- **原始构思：** HikariDragon
+- **原始构思：** [HikariDragon](https://github.com/OwenYou)
 - **上游代码：** [Wavechaser](https://github.com/Wavechaser)
 - **HaoColor 修改、维护与发布：** [HaoskyHuang](https://github.com/HaoskyHuang)
 - **v1.0 修改日期：** 2026-12-19
@@ -202,7 +202,7 @@ HaoColor 是 NamiColor 的修改版，继续按照 **GNU General Public License,
 
 ## English summary
 
-HaoColor is an independently maintained DCTL derived from [NamiColor 3.0](https://github.com/Wavechaser/NamiColor/releases/tag/v3.0) for film-scan inversion and manual RGB channel alignment in DaVinci Resolve Studio. Original concept: HikariDragon; upstream code: Wavechaser; HaoColor modifications and maintenance: HaoskyHuang (2026-12-19).
+HaoColor is an independently maintained DCTL derived from [NamiColor 3.0](https://github.com/Wavechaser/NamiColor/releases/tag/v3.0) for film-scan inversion and manual RGB channel alignment in DaVinci Resolve Studio. Original concept: [HikariDragon](https://github.com/OwenYou); upstream code: Wavechaser; HaoColor modifications and maintenance: HaoskyHuang (2026-12-19).
 
 HaoColor v1.0 reorganizes the panel by channel, adds a global RGB BlackPoint control, removes input-gamut conversion (permanent Bypass), revises the optional Cineon range mapping to continuous 10-bit code values 95–1023, and adds a bilingual Input Type tooltip. The remaining core inversion, logarithmic conversion and channel-adjustment mathematics are preserved. Negatives and reversals require linear scans; the DCTL does not provide automatic color calibration or display color management.
 

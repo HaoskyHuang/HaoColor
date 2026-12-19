@@ -11,4 +11,4 @@
 - 固定使用原 Bypass 路径，移除 Adobe RGB 和 ProPhoto RGB (D65) 转换。Input Type 提供中英双语提示。
 - Fit to Cineon Base 默认关闭。开启后将归一化值 0 和 1 分别映射到连续 10-bit 码值 95 和 1023。
 
-原始构思来自 HikariDragon，上游代码由 Wavechaser 编写。HaoskyHuang 修改并维护 HaoColor，按 [GPL-3.0-only](LICENSE) 分发。
+原始构思来自 [HikariDragon](https://github.com/OwenYou)，上游代码由 Wavechaser 编写。HaoskyHuang 修改并维护 HaoColor，按 [GPL-3.0-only](LICENSE) 分发。

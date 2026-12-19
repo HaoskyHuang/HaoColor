@@ -29,7 +29,7 @@ An independent GPL-3.0-only derivative of NamiColor 3.0 for film-scan inversion 
 
 ## 源码与许可 | Source & license
 
-HaoColor 是基于 [NamiColor 3.0](https://github.com/Wavechaser/NamiColor/releases/tag/v3.0) 的独立衍生项目。原始构思来自 **HikariDragon**，原代码由 **Wavechaser** 编写。**HaoskyHuang** 于 2026-12-19 修改了控件布局、全局黑点、输入色域处理和 Cineon 映射。
+HaoColor 是基于 [NamiColor 3.0](https://github.com/Wavechaser/NamiColor/releases/tag/v3.0) 的独立衍生项目。原始构思来自 **[HikariDragon](https://github.com/OwenYou)**，原代码由 **Wavechaser** 编写。**HaoskyHuang** 于 2026-12-19 修改了控件布局、全局黑点、输入色域处理和 Cineon 映射。
 
 发行的 DCTL 本身就是完整可编辑的源码，与 [v1.0 标签下的源码](https://github.com/HaoskyHuang/HaoColor/blob/v1.0/src/HaoColor.dctl) 逐字节一致。项目按 [GNU GPL-3.0-only](https://github.com/HaoskyHuang/HaoColor/blob/v1.0/LICENSE) 分发，不附任何保证。再分发时请保留适用的署名、修改和许可声明，并按 GPL 条款提供对应源码与许可证。
 
