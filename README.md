@@ -35,10 +35,10 @@ HaoColor 是胶片扫描工作流中的**输入处理工具**，而不是一键�
 ## 界面与控件
 
 <p align="center">
-  <img src="docs/images/haocolor-v1.0-panel.png" alt="HaoColor v1.0 在 DaVinci Resolve 调色页的真实 DCTL 面板，显示 15 项默认控件" width="626">
+  <img src="docs/images/haocolor-v1.0-panel.png" alt="HaoColor v1.0 在 DaVinci Resolve 调色页的真实 DCTL 面板，显示 15 项默认控件" width="627">
 </p>
 
-*HaoColor v1.0 正式版实机面板（默认参数，截图中的文件名为更名前的名称）。*
+*HaoColor v1.0 在 DaVinci Resolve Studio 中的默认面板。Input Type 默认为 Negatives，Fit to Cineon Base 默认关闭。*
 
 v1.0 使用 15 项控件，按输入、全局 RGB 和独立 R/G/B 通道排列。彩色方块用于快速识别控制对象。
 
