@@ -4,6 +4,8 @@
 
 2026-12-19 完成 v1.0。公开版沿用相同的 DCTL 源码，安装方式见[发行说明](docs/RELEASE-v1.0.md)。
 
+2026-12-21 将 v1.0 单独下载和 ZIP 内的正式文件名统一为 `HaoColor-v1.0.dctl`。DCTL 内容、SHA-256 和版本号均未改变。
+
 相对于 [NamiColor 3.0](https://github.com/Wavechaser/NamiColor/releases/tag/v3.0) 的主要改动如下。
 
 - 按输入、全局 RGB 和各独立通道排列 15 项控件，使用彩色方块标识分组。

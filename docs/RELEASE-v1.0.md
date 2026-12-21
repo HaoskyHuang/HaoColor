@@ -7,10 +7,10 @@ An independent GPL-3.0-only derivative of NamiColor 3.0 for film-scan inversion 
 **推荐下载 [HaoColor-v1.0.zip](https://github.com/HaoskyHuang/HaoColor/releases/download/v1.0/HaoColor-v1.0.zip)**，内含可直接安装的 DCTL 源码、使用说明、许可证和 SHA-256 校验文件。
 
 1. 解压发行包。在 Resolve 的「项目设置 → 色彩管理」中点击 **Open LUT Folder**。
-2. 在 LUT 目录下新建 `HaoColor` 文件夹，将 `HaoColor v1.0.dctl` 复制进去。请保留旧工程使用的版本。
-3. 更新 LUT 列表，在调色页的节点上添加 **Resolve FX DCTL**，选择 **HaoColor v1.0**。如需重启，请先保存工程。
+2. 在 LUT 目录下新建 `HaoColor` 文件夹，将 `HaoColor-v1.0.dctl` 复制进去。同一版本只安装一份。
+3. 更新 LUT 列表，在调色页的节点上添加 **Resolve FX DCTL**，选择 **HaoColor-v1.0**。如需重启，请先保存工程。
 
-单独下载 [DCTL](https://github.com/HaoskyHuang/HaoColor/releases/download/v1.0/HaoColor.v1.0.dctl) 时，请同时保存 [LICENSE](https://github.com/HaoskyHuang/HaoColor/releases/download/v1.0/LICENSE) 和 [SHA256SUMS.txt](https://github.com/HaoskyHuang/HaoColor/releases/download/v1.0/SHA256SUMS.txt)。若文件名中的空格被替换，请改回 `HaoColor v1.0.dctl`。
+单独下载 [DCTL](https://github.com/HaoskyHuang/HaoColor/releases/download/v1.0/HaoColor-v1.0.dctl) 时，请同时保存 [LICENSE](https://github.com/HaoskyHuang/HaoColor/releases/download/v1.0/LICENSE) 和 [SHA256SUMS.txt](https://github.com/HaoskyHuang/HaoColor/releases/download/v1.0/SHA256SUMS.txt)。
 
 ## 版本亮点 | What's new
 

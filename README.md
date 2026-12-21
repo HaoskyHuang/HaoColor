@@ -22,13 +22,13 @@ HaoColor 是胶片扫描工作流中的**输入处理工具**，而不是一键�
 
 推荐使用 [HaoColor v1.0 Release](https://github.com/HaoskyHuang/HaoColor/releases/tag/v1.0) 中的 `HaoColor-v1.0.zip`；发行包包含可直接安装的完整可读 DCTL 源码、许可证、发行说明和校验清单。
 
-1. 解压发行包，取得 `HaoColor v1.0.dctl`。
+1. 解压发行包，取得 `HaoColor-v1.0.dctl`。
 2. 打开 DaVinci Resolve Studio，在项目设置 → 色彩管理（Color Management）中找到 **Open LUT Folder**，打开本机实际使用的 LUT 目录。
 3. 创建 `HaoColor` 子文件夹，将 DCTL 放入其中。
 4. 刷新 LUT 列表；如需重启 Resolve，请先保存工程。
-5. 进入调色页，添加 **Resolve FX DCTL** 至节点，在 DCTL 列表选择 **HaoColor v1.0**。
+5. 进入调色页，添加 **Resolve FX DCTL** 至节点，在 DCTL 列表选择 **HaoColor-v1.0**。
 
-请保留已有项目引用的旧版文件，不要用不同内容的 DCTL 覆盖同名版本。如单独下载后文件名中的空格被替换，恢复为 `HaoColor v1.0.dctl`。
+也可直接下载 [HaoColor-v1.0.dctl](https://github.com/HaoskyHuang/HaoColor/releases/download/v1.0/HaoColor-v1.0.dctl)。同一版本只安装一份。
 
 本版本已在 Windows 11、DaVinci Resolve Studio 21.1.2 build 10 上验证安装和节点加载；历史运算测试使用 NVIDIA RTX 4070 / CUDA。其他操作系统、Resolve 版本和 GPU 后端尚未全面验证。
 
@@ -38,7 +38,7 @@ HaoColor 是胶片扫描工作流中的**输入处理工具**，而不是一键�
   <img src="docs/images/haocolor-v1.0-panel.png" alt="HaoColor v1.0 在 DaVinci Resolve 调色页的真实 DCTL 面板，显示 15 项默认控件" width="626">
 </p>
 
-*HaoColor v1.0 正式版实机面板（默认参数；仅截取 DCTL 控件区域）。*
+*HaoColor v1.0 正式版实机面板（默认参数，截图中的文件名为更名前的名称）。*
 
 v1.0 使用 15 项控件，按输入、全局 RGB 和独立 R/G/B 通道排列。彩色方块用于快速识别控制对象。
 
@@ -190,7 +190,7 @@ HaoColor 是 NamiColor 的修改版，继续按照 **GNU General Public License,
 
 你可以依据 GPL-3.0 使用、研究、修改和再分发本 DCTL；分发原始或修改后的版本时，应保留既有归属、版权及许可声明，明确标注修改及相关日期，并按许可证要求提供完整对应源码与许可证、保留接收者获得和行使 GPL 权利的条件。本软件不提供任何保证；具体权利与义务以许可证全文为准。
 
-每个发行版本的安装文件即为完整可读 DCTL 源码：v1.0 的 [src/HaoColor.dctl](https://github.com/HaoskyHuang/HaoColor/blob/v1.0/src/HaoColor.dctl) 与发行件 `HaoColor v1.0.dctl` 内容一致，均为 4027 字节。SHA-256：
+每个发行版本的安装文件即为完整可读 DCTL 源码：v1.0 的 [src/HaoColor.dctl](https://github.com/HaoskyHuang/HaoColor/blob/v1.0/src/HaoColor.dctl) 与发行件 `HaoColor-v1.0.dctl` 内容一致，均为 4027 字节。SHA-256：
 
 ```text
 451e77e006daa4e12d7a6df1a2351ccaa8cb5d0927f59545d253dda81e4cf005
